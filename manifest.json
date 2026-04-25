@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Visual CSS Editor Overlay",
+  "version": "1.0",
+  "description": "Visual CSS Editor Overlay — Browser Extension",
+  "action": {
+    "default_popup": "src/popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/index.ts"]
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "commands": {
+    "toggle-picker": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Toggle Visual CSS Picker"
+    }
+  }
+}
